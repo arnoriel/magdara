@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --latte: #f5ede3;
+  --latte-dark: #e8d9c6;
+  --latte-mid: #d4b896;
+  --gold: #c9a96e;
+  --gold-light: #e8c98a;
+  --gold-deep: #a07840;
+  --espresso: #2c1a0e;
+  --espresso-mid: #4a2e1a;
+  --cream: #fdf8f2;
+  --warm-white: #fffef9;
+  --charcoal: #1a1209;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background-color: var(--cream);
+  color: var(--espresso);
+  overflow-x: hidden;
+}
+
+.font-display { font-family: 'Cormorant Garamond', serif; }
+.font-script { font-family: 'Great Vibes', cursive; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--latte); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold), var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(253, 248, 242, 0.92);
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+
+.shimmer-card { position: relative; overflow: hidden; }
+.shimmer-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -100%;
+  width: 60%; height: 200%;
+  background: linear-gradient(105deg, transparent, rgba(201,169,110,0.15), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+.shimmer-card:hover::after { left: 160%; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.9s ease forwards; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+.float-anim { animation: float 7s ease-in-out infinite; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-inner {
+  animation: marquee 28s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.marquee-inner:hover { animation-play-state: paused; }
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.5); }
+  50% { box-shadow: 0 0 0 14px rgba(201,169,110,0); }
+}
+.btn-pulse { animation: goldPulse 3s ease infinite; }
+
+@keyframes shimmerBg {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a96e' fill-opacity='0.05'%3E%3Cpath d='M40 0l10 10 10-10 10 10V20l-10 10 10 10v10l-10 10 10 10v10l-10 10H60l-10-10-10 10H30L20 80V70l10-10-10-10V40l10-10-10-10V10L20 0h10l10 10L40 0zm0 20L25 35l15 15 15-15-15-15z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.geo-bg {
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(201,169,110,0.08) 0%, transparent 55%),
+    radial-gradient(circle at 85% 20%, rgba(201,169,110,0.06) 0%, transparent 45%),
+    radial-gradient(circle at 60% 85%, rgba(201,169,110,0.07) 0%, transparent 45%);
+}
+
+.img-overlay {
+  background: linear-gradient(to top, rgba(44,26,14,0.85) 0%, rgba(44,26,14,0.25) 55%, transparent 100%);
+}
+
+.accordion-item {
+  border-bottom: 1px solid rgba(201,169,110,0.25);
+  transition: background 0.3s;
+}
+.accordion-item:hover { background: rgba(201,169,110,0.04); }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 25s linear infinite; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal { opacity: 0; }
+.reveal.visible { animation: fadeInUp 0.85s ease forwards; }
